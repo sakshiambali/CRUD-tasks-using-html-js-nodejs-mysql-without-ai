@@ -1,0 +1,26 @@
+{
+  "name": "crud-tasks-using-html-js-nodejs-mysql-without-ai",
+  "version": "1.0.0",
+  "description": "A CRUD task management application built using HTML, JavaScript, Node.js, and MySQL without AI integration.",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sakshiambali/CRUD-tasks-using-html-js-nodejs-mysql-without-ai.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/sakshiambali/CRUD-tasks-using-html-js-nodejs-mysql-without-ai/issues"
+  },
+  "homepage": "https://github.com/sakshiambali/CRUD-tasks-using-html-js-nodejs-mysql-without-ai#readme",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "mysql2": "^3.27.0"
+  }
+}
