@@ -1,19 +1,459 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <title>CRUD-task-using-html-js-node.js-mysql-without-AI</title>
-    <script src="script.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f7fb">
+    <title>Simple User Manager</title>
+    <script src="/script.js" defer></script>
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: #1d2940;
+            background: #f4f7fb;
+            font-synthesis: none;
+            text-rendering: optimizeLegibility;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-width: 320px;
+            min-height: 100vh;
+            margin: 0;
+            background:
+                radial-gradient(ellipse at 12% 0%, #e1eaff 0, transparent 34rem),
+                #f4f7fb;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        .page-shell {
+            width: min(1080px, calc(100% - 40px));
+            margin: 0 auto;
+            padding: 52px 0 64px;
+        }
+
+        .page-heading {
+            margin-bottom: 28px;
+        }
+
+        .eyebrow {
+            margin: 0 0 8px;
+            color: #536fd1;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        h1,
+        h2,
+        p {
+            margin-top: 0;
+        }
+
+        h1,
+        h2 {
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            font-size: clamp(2rem, 5vw, 3rem);
+            letter-spacing: -0.055em;
+        }
+
+        .intro {
+            max-width: 620px;
+            margin-bottom: 0;
+            color: #64718a;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: minmax(280px, 350px) minmax(0, 1fr);
+            align-items: start;
+            gap: 22px;
+        }
+
+        .card {
+            overflow: hidden;
+            border: 1px solid #e5eaf3;
+            border-radius: 18px;
+            background: #fff;
+            box-shadow: 0 14px 40px rgb(31 48 85 / 6%);
+        }
+
+        .card-content {
+            padding: 24px;
+        }
+
+        .card h2 {
+            margin-bottom: 6px;
+            font-size: 1.18rem;
+            letter-spacing: -0.025em;
+        }
+
+        .card-description {
+            margin-bottom: 21px;
+            color: #7a8599;
+            font-size: 0.88rem;
+            line-height: 1.55;
+        }
+
+        .field {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            color: #39465c;
+            font-size: 0.83rem;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            min-height: 44px;
+            padding: 10px 12px;
+            border: 1px solid #dce3ee;
+            border-radius: 9px;
+            outline: none;
+            background: #fbfcfe;
+            color: #1d2940;
+            transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+        }
+
+        input::placeholder {
+            color: #9aa5b7;
+        }
+
+        input:focus {
+            border-color: #6b82e6;
+            background: #fff;
+            box-shadow: 0 0 0 3px rgb(107 130 230 / 16%);
+        }
+
+        .button-row,
+        .toolbar,
+        .actions-cell {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .button {
+            display: inline-flex;
+            min-height: 42px;
+            align-items: center;
+            justify-content: center;
+            padding: 9px 15px;
+            border: 1px solid transparent;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 0.88rem;
+            font-weight: 700;
+            transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+        }
+
+        .button:hover:not(:disabled) {
+            transform: translateY(-1px);
+        }
+
+        .button:focus-visible {
+            outline: 3px solid rgb(107 130 230 / 35%);
+            outline-offset: 2px;
+        }
+
+        .button:disabled {
+            cursor: wait;
+            opacity: 0.6;
+        }
+
+        .button-primary {
+            background: #536fd1;
+            color: #fff;
+        }
+
+        .button-primary:hover:not(:disabled) {
+            background: #425ebd;
+        }
+
+        .button-secondary {
+            border-color: #e0e6f0;
+            background: #fff;
+            color: #53627a;
+        }
+
+        .button-secondary:hover:not(:disabled) {
+            background: #f6f8fc;
+        }
+
+        .button-danger {
+            border-color: #f3d9dc;
+            background: #fff7f7;
+            color: #b6444d;
+        }
+
+        .button-danger:hover:not(:disabled) {
+            background: #ffebec;
+        }
+
+        .button-small {
+            min-height: 33px;
+            padding: 6px 10px;
+            font-size: 0.79rem;
+        }
+
+        .status {
+            min-height: 21px;
+            margin: 13px 0 0;
+            color: #7a8599;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .status-success {
+            color: #25805b;
+        }
+
+        .status-error {
+            color: #b6444d;
+        }
+
+        .users-card {
+            min-width: 0;
+        }
+
+        .users-card .card-content {
+            padding-bottom: 14px;
+        }
+
+        .toolbar {
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .toolbar .card-description {
+            margin: 0;
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+            border-top: 1px solid #edf0f5;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th,
+        td {
+            padding: 13px 14px;
+            border-bottom: 1px solid #edf0f5;
+            font-size: 0.86rem;
+        }
+
+        th {
+            color: #7a8599;
+            font-size: 0.73rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        td {
+            color: #39465c;
+        }
+
+        tbody tr {
+            animation: appear 220ms ease both;
+        }
+
+        tbody tr:hover {
+            background: #fafbfe;
+        }
+
+        .actions-cell {
+            white-space: nowrap;
+        }
+
+        .table-note {
+            padding: 0 24px 19px;
+            margin: 0;
+            color: #8a95a8;
+            font-size: 0.78rem;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(4px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 780px) {
+            .page-shell {
+                width: min(640px, calc(100% - 28px));
+                padding-top: 34px;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card-content {
+                padding: 19px;
+            }
+
+            th,
+            td {
+                padding: 11px 9px;
+            }
+
+            .actions-cell {
+                gap: 5px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
 </head>
-    <body>
-       <form method="post" id="regId" onsubmit="return validateForm()">
-            <input type="text" name="FIRSTNAME" placeholder="FIRSTNAME" id="FIRSTName">
-            <br> <br>
-             <input type="text" name="LASTNAME" placeholder="LASTNAME" id="LASTName">
-             <br> <br>
-              <input type="email" name="email" placeholder="email ID" id="emailId">
-              <br> <br>
-              <input type="password" name="password" placeholder="Password" id="password">
-              <br> <br>
-              <input type="submit" value="Submit">
-       </form>
-    </body>
+<body>
+    <main class="page-shell">
+        <header class="page-heading">
+            <p class="eyebrow">Simple CRUD project</p>
+            <h1>User manager</h1>
+            <p class="intro">Register and manage users in one place. Your information is validated before it is saved.</p>
+        </header>
+
+        <div class="content-grid">
+            <section class="card" aria-labelledby="formHeading">
+                <div class="card-content">
+                    <h2 id="formHeading">Create your account</h2>
+                    <p class="card-description">Enter the user details below to add a record.</p>
+
+                    <form id="registrationForm">
+                        <div class="field">
+                            <label for="FIRSTName">First name</label>
+                            <input
+                                id="FIRSTName"
+                                name="FIRSTName"
+                                type="text"
+                                maxlength="255"
+                                autocomplete="given-name"
+                                placeholder="e.g. Alex"
+                                required
+                            >
+                        </div>
+
+                        <div class="field">
+                            <label for="LASTName">Last name</label>
+                            <input
+                                id="LASTName"
+                                name="LASTName"
+                                type="text"
+                                maxlength="255"
+                                autocomplete="family-name"
+                                placeholder="e.g. Morgan"
+                                required
+                            >
+                        </div>
+
+                        <div class="field">
+                            <label for="emailID">Email address</label>
+                            <input
+                                id="emailID"
+                                name="emailID"
+                                type="email"
+                                maxlength="255"
+                                autocomplete="email"
+                                placeholder="alex@example.com"
+                                required
+                            >
+                        </div>
+
+                        <div class="field">
+                            <label for="password">Password</label>
+                            <input
+                                id="password"
+                                name="password"
+                                type="password"
+                                minlength="8"
+                                maxlength="128"
+                                autocomplete="new-password"
+                                placeholder="At least 8 characters"
+                                required
+                            >
+                        </div>
+
+                        <div class="button-row">
+                            <button class="button button-primary" id="submitButton" type="submit">Register</button>
+                            <button class="button button-secondary" id="cancelEdit" type="button" hidden>Cancel</button>
+                        </div>
+                        <p class="status" id="formMessage" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+            </section>
+
+            <section class="card users-card" aria-labelledby="usersHeading">
+                <div class="card-content">
+                    <div class="toolbar">
+                        <div>
+                            <h2 id="usersHeading">Registered users</h2>
+                            <p class="card-description">View, update, or remove a user record.</p>
+                        </div>
+                        <button class="button button-secondary" id="refreshUsers" type="button">Refresh</button>
+                    </div>
+                    <p class="status" id="usersMessage" role="status" aria-live="polite">Loading users...</p>
+                </div>
+
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">First name</th>
+                                <th scope="col">Last name</th>
+                                <th scope="col">Email</th>
+                                <th scope="col">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody"></tbody>
+                    </table>
+                </div>
+                <p class="table-note">Passwords are private and are never displayed here.</p>
+            </section>
+        </div>
+    </main>
+</body>
 </html>
